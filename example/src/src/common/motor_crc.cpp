@@ -1,5 +1,7 @@
 #include "motor_crc.h"
 
+#include <cstring>
+
 void get_crc(unitree_go::msg::LowCmd& msg) {
   LowCmd raw{};
   memcpy(&raw.head[0], &msg.head[0], 2);
@@ -44,7 +46,7 @@ uint32_t crc32_core(uint32_t* ptr, uint32_t len) {
   uint32_t CRC32 = 0xFFFFFFFF;
   const uint32_t dwPolynomial = 0x04c11db7;
   for (uint32_t i = 0; i < len; i++) {
-    xbit = 1 << 31;
+    xbit = 1U << 31;
     data = ptr[i];
     for (uint32_t bits = 0; bits < 32; bits++) {
       if (CRC32 & 0x80000000) {

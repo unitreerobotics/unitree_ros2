@@ -2,8 +2,8 @@
  Copyright (c) 2020, Unitree Robotics.Co.Ltd. All rights reserved.
 ******************************************************************/
 
-#ifndef _MOTOR_CRC_H_
-#define _MOTOR_CRC_H_
+#ifndef _MOTOR_CRC_HG_H_
+#define _MOTOR_CRC_HG_H_
 
 #include <stdint.h>
 
