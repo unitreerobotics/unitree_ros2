@@ -1,5 +1,7 @@
 #include "motor_crc_hg.h"
 
+#include <cstring>
+
 void get_crc(unitree_hg::msg::LowCmd &msg) {
   LowCmd raw{};
 
@@ -17,7 +19,7 @@ void get_crc(unitree_hg::msg::LowCmd &msg) {
     raw.motorCmd[i].reserve = msg.motor_cmd[i].reserve;
   }
 
-  memcpy(&raw.reserve[0], &msg.reserve[0], 4);
+  std::memcpy(&raw.reserve[0], &msg.reserve[0], sizeof(raw.reserve));
 
   raw.crc = crc32_core((uint32_t *)&raw, (sizeof(LowCmd) >> 2) - 1);
   msg.crc = raw.crc;
@@ -29,7 +31,7 @@ uint32_t crc32_core(uint32_t *ptr, uint32_t len) {
   uint32_t CRC32 = 0xFFFFFFFF;
   const uint32_t dwPolynomial = 0x04c11db7;
   for (uint32_t i = 0; i < len; i++) {
-    xbit = 1 << 31;
+    xbit = 1U << 31;
     data = ptr[i];
     for (uint32_t bits = 0; bits < 32; bits++) {
       if (CRC32 & 0x80000000) {
